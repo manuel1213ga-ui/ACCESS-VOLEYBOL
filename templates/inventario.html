@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario - ACESS VOLIBOL</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f7fb; }
+        table { width: 60%; border-collapse: collapse; margin-top: 20px; background: white; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #0f172a; color: white; }
+        .bajo-stock { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>📦 Control de Inventario (Existencias)</h1>
+    <p>Lista de balones disponibles en la tienda y su stock actual:</p>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Balón</th>
+            <th>Stock Disponible</th>
+        </tr>
+        {% for item in inventario %}
+        <tr>
+            <td>{{ item[0] }}</td>
+            <td>{{ item[1] }}</td>
+            <td class="{% if item[2] <= 3 %}bajo-stock{% endif %}">
+                {{ item[2] }} unidades
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

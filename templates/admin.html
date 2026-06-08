@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Panel Admin</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+    padding:30px;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+th,td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+th{
+    background:#111827;
+    color:white;
+}
+
+img{
+    width:60px;
+    height:60px;
+    object-fit:cover;
+}
+
+.btn{
+    padding:8px 12px;
+    border:none;
+    cursor:pointer;
+    text-decoration:none;
+    color:white;
+    border-radius:5px;
+}
+
+.delete{
+    background:#dc2626;
+}
+
+.add{
+    background:#16a34a;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Panel de Administración</h1>
+
+<p>
+    <a class="btn add" href="/agregar">
+        Agregar Producto
+    </a>
+</p>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Imagen</th>
+    <th>Nombre</th>
+    <th>Marca</th>
+    <th>Precio</th>
+    <th>Acciones</th>
+</tr>
+
+{% for p in productos %}
+
+<tr>
+
+    <td>{{ p.id }}</td>
+
+    <td>
+        <img src="{{ p.imagen }}">
+    </td>
+
+    <td>{{ p.nombre }}</td>
+
+    <td>{{ p.marca }}</td>
+
+    <td>${{ p.precio }}</td>
+
+    <td>
+        <a
+           class="btn delete"
+           href="/eliminar/{{ p.id }}"
+           onclick="return confirm('¿Eliminar producto?')">
+           Eliminar
+        </a>
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>
